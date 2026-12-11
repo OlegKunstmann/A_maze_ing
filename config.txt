@@ -1,7 +1,9 @@
-# Settings for the test map
-WIDTH=3
-HEIGHT=2
+# Coordinates are x,y starting at the top left.
+WIDTH=20
+HEIGHT=15
 ENTRY=0,0
-EXIT=0,1
+EXIT=19,14
 OUTPUT_FILE=maze.txt
-PERFECT=True
+PERFECT=False
+ALGORITHM=DFS
+SEED=42

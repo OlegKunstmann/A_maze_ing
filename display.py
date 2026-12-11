@@ -12,6 +12,7 @@ RESET = "\033[0m"
 Point = tuple[int, int]
 
 
+# [Oleg] Follow the route from the entry and collect the cells to mark.
 def path_cells(start: Point, path: str) -> set[Point]:
     """Return every cell visited when walking path from start."""
     x, y = start
@@ -23,14 +24,18 @@ def path_cells(start: Point, path: str) -> set[Point]:
     return cells
 
 
+# [Oleg] Reset the ANSI colour after each wall segment.
 def paint(wall: str, color: str) -> str:
     """Wrap a piece of wall in a terminal color."""
     return f"{color}{wall}{RESET}"
 
 
+# [Oleg + Mykhailo] Highlight the digits using their coordinates.
+# During generation, unvisited cells can also have all four walls.
 def draw_maze(grid: list[list[int]], entry: Point, exit_pos: Point,
               path: str, show_path: bool = False,
-              color: str = COLORS[0]) -> None:
+              color: str = COLORS[0],
+              pattern: set[Point] | None = None) -> None:
     """Print the maze; E is the entry, X the exit, dots are the path."""
     dots = path_cells(entry, path) if show_path else set()
     for y, row in enumerate(grid):
@@ -41,6 +46,8 @@ def draw_maze(grid: list[list[int]], entry: Point, exit_pos: Point,
                 mark = "E"
             elif (x, y) == exit_pos:
                 mark = "X"
+            elif pattern is not None and (x, y) in pattern:
+                mark = "\033[46;30m#\033[0m"
             elif (x, y) in dots:
                 mark = "."
             else:
@@ -55,13 +62,12 @@ def draw_maze(grid: list[list[int]], entry: Point, exit_pos: Point,
     print(paint(bottom, color))
 
 
-def animate(grid: list[list[int]], entry: Point, exit_pos: Point,
-            color: str = COLORS[0], delay: float = 0.2) -> None:
-    """Reveal the maze one cell at a time, starting from solid walls."""
-    frame = [[15] * len(row) for row in grid]
-    for y, row in enumerate(grid):
-        for x, cell in enumerate(row):
-            frame[y][x] = cell
-            print("\033[2J\033[H", end="")  # clear the screen
-            draw_maze(frame, entry, exit_pos, "", color=color)
-            time.sleep(delay)
+# [Mykhailo] Draw a frame whenever the generator opens a passage.
+# Scale the delay with the board size.
+def animate(grid: list[list[int]], pattern: set[Point], entry: Point,
+            exit_pos: Point, color: str = COLORS[0]) -> None:
+    """Draw the current generator state and pace the live animation."""
+    print("\033[2J\033[H", end="")
+    draw_maze(grid, entry, exit_pos, "", color=color, pattern=pattern)
+    print(end="", flush=True)
+    time.sleep(min(0.06, 4 / (len(grid) * len(grid[0]))))

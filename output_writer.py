@@ -3,6 +3,8 @@
 Point = tuple[int, int]
 
 
+# [Oleg] Encode each cell as one hex digit. Leave a blank line
+# before writing the entry, exit and shortest route.
 def save_maze(filename: str, grid: list[list[int]], entry: Point,
               exit_pos: Point, path: str) -> None:
     """Write the grid, a blank line, then entry, exit and path."""

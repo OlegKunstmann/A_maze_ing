@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mazegen"
+version = "1.0.0"
+description = "Seeded DFS and Prim mazes with shortest paths and live generation"
+readme = "mazegen/USAGE.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE.md"]
+
+[tool.setuptools]
+packages = ["mazegen"]
+
+[tool.setuptools.package-data]
+mazegen = ["USAGE.md", "py.typed"]
+
+[tool.mypy]
+exclude = ['^build/', '^dist/', '^venv/']
