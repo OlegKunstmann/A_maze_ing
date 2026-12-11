@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by mybun, <OLEG_INTRA_LOGIN>.*
++*This project has been created as part of the 42 curriculum by mykbun and olekunst.*
 
 # A-Maze-ing
 
@@ -133,8 +133,5 @@ Tools include Git, Make, pip, flake8, mypy and the provided analyzer.
 * [Packaging Python projects](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
 * [ANSI terminal colours](https://en.wikipedia.org/wiki/ANSI_escape_code)
 
-AI use. The original README credits Claude Code for help writing and
-explaining the display, configuration, file output and documentation.
-ChatGPT generated the new generator implementation, integration, packaging,
-comments and documentation, and ran automated checks. The team should review
-the implementation and update this account with its own changes.
+AI use:
+Explanations and guidance, testing, readme
