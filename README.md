@@ -1,4 +1,4 @@
-+*This project has been created as part of the 42 curriculum by mykbun and olekunst.*
+*This project has been created as part of the 42 curriculum by mykbun and olekunst.*
 
 # A-Maze-ing
 
@@ -49,7 +49,7 @@ ignored. Use each key once. Coordinates start at (0,0) in the upper left.
 
 | Key | Meaning |
 | --- | --- |
-| WIDTH, HEIGHT | Required positive integer dimensions |
+| WIDTH, HEIGHT | Required positive integer dimensions, at most 250000 cells in total |
 | ENTRY, EXIT | Required distinct x,y positions inside the grid |
 | OUTPUT_FILE | Required writable destination, overwritten on generation |
 | PERFECT | Required True or False. The sample uses False |
@@ -109,6 +109,7 @@ Copy rows to keep snapshots. A retry may restart with a fresh grid.
 The set `maze.pattern` contains the closed digit coordinates. An unsuitable
 size or endpoint placement can leave it empty with a warning on stderr.
 Impossible parameters or unsuccessful generation raise ValueError.
+A maze can have at most 250000 cells (for example 500 by 500).
 
 ## Team and project management
 

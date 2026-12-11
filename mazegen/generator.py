@@ -10,6 +10,8 @@ from .grid import shortest_path
 from .pattern import place_pattern
 
 Frame = Callable[[Grid, set[Point]], None]
+# 500 x 500 takes a few seconds; much larger boards run out of memory.
+MAX_CELLS = 250_000
 
 
 # [Mykhailo] The public class holds the settings, wall grid,
@@ -25,6 +27,8 @@ class MazeGenerator:
         """Set dimensions, endpoints, mode, random seed and tree algorithm."""
         if width < 1 or height < 1:
             raise ValueError("Dimensions must be positive")
+        if width * height > MAX_CELLS:
+            raise ValueError(f"Maze too large: at most {MAX_CELLS} cells")
         if exit_pos is None:
             exit_pos = width - 1, height - 1
         for x, y in (entry, exit_pos):

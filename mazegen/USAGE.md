@@ -25,3 +25,4 @@ Copy rows to keep snapshots. A retry may restart with a fresh grid.
 The set `maze.pattern` contains the closed digit coordinates. An unsuitable
 size or endpoint placement can leave it empty with a warning on stderr.
 Impossible parameters or unsuccessful generation raise ValueError.
+A maze can have at most 250000 cells (for example 500 by 500).
